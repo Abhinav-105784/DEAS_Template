@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "DEAS3_AutoCADTemplate": {
+      "commandName": "Project"
+    },
+    "AutoCAD23": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\AutoCAD 2023\\acad.exe"
+    },
+    "Civil23": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\AutoCAD 2023\\acad.exe",
+      "commandLineArgs": "/product C3D /language en-US"
+    }
+  }
+}

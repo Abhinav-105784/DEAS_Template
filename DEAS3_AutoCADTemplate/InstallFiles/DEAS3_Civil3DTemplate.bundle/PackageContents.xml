@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+   SchemaVersion="1.0"
+   AutodeskProduct="AutoCAD"
+   Name="DEAS3_AutoCADTemplate"
+   Description=""
+   AppVersion="1.0"
+   ProductType="Application"
+   SupportedLocales="Enu"
+   Author="Arcadis N.V."
+   ProductCode="{}"
+   UpgradeCode="{}">
+	<CompanyDetails Name="Arcadis N.V." Url="http://www.arcadis.com/" Email="" Phone="" />
+	<RuntimeRequirements OS="Win64" Platform="Civil3D" />
+	<Components>
+		<RuntimeRequirements OS="Win64" Platform="Civil3D" />
+		<ComponentEntry AppName="DEAS3_AutoCADTemplate" Version="" ModuleName="../DEAS3_AutoCADTemplate/DEAS3_AutoCADTemplate.dll" AppDescription="" LoadOnAutoCADStartup="True" />
+	</Components>
+</ApplicationPackage>
