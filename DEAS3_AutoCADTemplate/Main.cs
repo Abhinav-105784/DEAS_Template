@@ -37,8 +37,8 @@ namespace DEAS3_AutoCADTemplate
             //Create tab
             RibbonTab ribbonTab = new RibbonTab
             {
-                Title = "DEAS3 - CAD Template",
-                Id = "DEAS3 - CAD Template"
+                Title = "DEAS 3 - $safeprojectname$",
+                Id = "DEAS 3 - $safeprojectname$"
             };
             ComponentManager.Ribbon.Tabs.Add(ribbonTab);
 
@@ -59,7 +59,7 @@ namespace DEAS3_AutoCADTemplate
             //the icons used by DEAS must be define in the DEAS website
             BitmapImage buttonIcon = new BitmapImage();
             buttonIcon.BeginInit();
-            buttonIcon.UriSource = new Uri($"pack://application:,,,/DEAS3_AutoCADTemplate;component/Resources/deasIcon32.png");
+            buttonIcon.UriSource = new Uri($"pack://application:,,,/$safeprojectname$;component/Resources/deasIcon32.png");
             buttonIcon.DecodePixelWidth = 32;
             buttonIcon.DecodePixelHeight = 32;
             buttonIcon.EndInit();
