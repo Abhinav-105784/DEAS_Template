@@ -2,7 +2,7 @@
 <ApplicationPackage
    SchemaVersion="1.0"
    AutodeskProduct="AutoCAD"
-   Name="DEAS3_AutoCADTemplate"
+   Name="$safeprojectname$"
    Description=""
    AppVersion="1.0"
    ProductType="Application"
@@ -14,6 +14,6 @@
 	<RuntimeRequirements OS="Win64" Platform="AutoCAD" />
 	<Components>
 		<RuntimeRequirements OS="Win64" Platform="AutoCAD" />
-		<ComponentEntry AppName="DEAS3_AutoCADTemplate" Version="" ModuleName="../DEAS3_AutoCADTemplate/DEAS3_AutoCADTemplate.dll" AppDescription="" LoadOnAutoCADStartup="True" />
+		<ComponentEntry AppName="$safeprojectname$" Version="" ModuleName="../$safeprojectname$/$safeprojectname$.dll" AppDescription="" LoadOnAutoCADStartup="True" />
 	</Components>
 </ApplicationPackage>

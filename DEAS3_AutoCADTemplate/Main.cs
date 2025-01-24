@@ -17,11 +17,11 @@ namespace DEAS3_AutoCADTemplate
         {
 
 
-            //The UI is only create for the debug configuration
+            //The ribbon elements are only create for the debug configuration
             //This allow the developer to test and debug their tool outside of DEAS before pushing changes
             //DEAS will create the UI itself once the toolkit is loaded so it is important that the release versions
             //of the toolkit don't create UI
-#if Debug
+#if StandAlone
             CreateUI();
 #endif
         }

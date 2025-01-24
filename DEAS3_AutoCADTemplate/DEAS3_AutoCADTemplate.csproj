@@ -74,7 +74,7 @@
 		</When>
 		<Otherwise>
 			<PropertyGroup>
-				<DefineConstants>Debug</DefineConstants>
+				<DefineConstants>StandAlone</DefineConstants>
 				<AutoCADVersion>2023</AutoCADVersion>
 				<PackageVersionNet>24.3.0</PackageVersionNet>
 				<PackageVersionNetCore>24.3.0</PackageVersionNetCore>
@@ -86,14 +86,14 @@
 	</Choose>
 
 	<ItemGroup>
-	  <None Remove="InstallFiles\DEAS3_Civil3DTemplate.bundle\PackageContents.xml" />
+	  <None Remove="InstallFiles\Civil3D.bundle\PackageContents.xml" />
 	  <None Remove="InstallFiles\PackageContents.xml" />
 	  <None Remove="Resources\deasIcon32.png" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Content Include="InstallFiles\DEAS3_AutoCADTemplate.bundle\PackageContents.xml" />
-	  <Content Include="InstallFiles\DEAS3_Civil3DTemplate.bundle\PackageContents.xml" />
+	  <Content Include="InstallFiles\AutoCAD.bundle\PackageContents.xml" />
+	  <Content Include="InstallFiles\Civil3D.bundle\PackageContents.xml" />
 	</ItemGroup>
 
 	<ItemGroup>
