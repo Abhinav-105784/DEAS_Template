@@ -26,6 +26,10 @@ The different tools in a plugin may be combined with others in a workspace, for 
 
 ![image](https://github.com/user-attachments/assets/16968b90-7c20-452d-b2df-49cd2013add7)
 
+The project also contains an example on how to use conditional compiling to work around possible breaking changes in the AutoCAD API:
+![image](https://github.com/user-attachments/assets/bf1e35fb-80bd-4a9b-955a-b8f6bd47008f)
+
+
 # How to start using this template
 
 To simplify things, we have created a Visual Studio template that includes all the necessary configurations. On the right side of this repo, you can see the latest release:
