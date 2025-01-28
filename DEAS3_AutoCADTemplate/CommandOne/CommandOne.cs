@@ -36,6 +36,7 @@ namespace DEAS3_AutoCADTemplate.CommandOne
         {
 
             //Basic example of conditional compiling
+            //Use to to support different versions of the Autocad API if they have breaking changes
 
 #if A2021 || A2022 || A2023
             //This code will be executed for Autocad 2021,2022 and 2023 versions
