@@ -11,15 +11,18 @@
 	<Choose>
 		<When Condition="'$(Configuration)' == '2021'">
 			<PropertyGroup>
-				<AutoCADVersion>2021</AutoCADVersion>
+				<!-- Create this variable for conditional compiling if needed -->
+				<DefineConstants>A2021</DefineConstants>
+				<!-- This variable are used to pick the correct version of the AutocadAPI -->
 				<SpeckleApiVersion>2021.0.2</SpeckleApiVersion>
+				<!-- Set NET version depending of the Autocad version -->
 				<TargetFramework>net48</TargetFramework>
 				<OutputPath>bin\Release\2021\</OutputPath>
 			</PropertyGroup>
 		</When>
 		<When Condition="'$(Configuration)' == '2022'">
 			<PropertyGroup>
-				<AutoCADVersion>2022</AutoCADVersion>
+				<DefineConstants>A2022</DefineConstants>
 				<TargetFramework>net48</TargetFramework>
 				<SpeckleApiVersion>2022.0.2</SpeckleApiVersion>
 				<OutputPath>bin\Release\2022\</OutputPath>
@@ -27,7 +30,7 @@
 		</When>
 		<When Condition="'$(Configuration)' == '2023'">
 			<PropertyGroup>
-				<AutoCADVersion>2023</AutoCADVersion>
+				<DefineConstants>A2023</DefineConstants>
 				<TargetFramework>net48</TargetFramework>
 				<SpeckleApiVersion>2023.0.0</SpeckleApiVersion>
 				<OutputPath>bin\Release\2023\</OutputPath>
@@ -35,7 +38,7 @@
 		</When>
 		<When Condition="'$(Configuration)' == '2024'">
 			<PropertyGroup>
-				<AutoCADVersion>2024</AutoCADVersion>
+				<DefineConstants>A2024</DefineConstants>
 				<SpeckleApiVersion>2024.0.0</SpeckleApiVersion>
 				<TargetFramework>net48</TargetFramework>
 				<OutputPath>bin\Release\2024\</OutputPath>
@@ -43,7 +46,7 @@
 		</When>
 		<When Condition="'$(Configuration)' == '2025'">
 			<PropertyGroup>
-				<AutoCADVersion>2025</AutoCADVersion>
+				<DefineConstants>A2025</DefineConstants>
 				<SpeckleApiVersion>2025.0.0</SpeckleApiVersion>
 				<TargetFramework>net8.0-windows</TargetFramework>
 				<OutputPath>bin\Release\2025\</OutputPath>
@@ -52,7 +55,7 @@
 		<Otherwise>
 			<PropertyGroup>
 				<DefineConstants>StandAlone</DefineConstants>
-				<AutoCADVersion>2023</AutoCADVersion>
+				<AutoCADVersion>A2023</AutoCADVersion>
 				<SpeckleApiVersion>2023.0.0</SpeckleApiVersion>
 				<TargetFramework>net48</TargetFramework>
 				<OutputPath>bin\Debug\2023\</OutputPath>
