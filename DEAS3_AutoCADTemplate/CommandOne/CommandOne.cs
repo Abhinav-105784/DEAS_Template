@@ -34,8 +34,17 @@ namespace DEAS3_AutoCADTemplate.CommandOne
         [CommandMethod("DeasCommandOne")]
         public void RunCommand()
         {
-            MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template", "Template Command One");
 
+            //Basic example of conditional compiling
+            //Use to to support different versions of the Autocad API if they have breaking changes
+
+#if A2021 || A2022 || A2023
+            //This code will be executed for Autocad 2021,2022 and 2023 versions
+            MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template. 2021-2022-2023", "Template Command One");
+#else
+            //This code will be executed for any other version
+            MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template. 2024 and higher", "Template Command One");
+#endif
         }
 
 
