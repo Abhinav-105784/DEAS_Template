@@ -4,6 +4,7 @@
 		<UseWPF>true</UseWPF>
 		<EnableNETAnalyzers>true</EnableNETAnalyzers>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 		<!-- Different build configuration for each AutoCAD version supported  -->
 		<Configurations>Release;Debug;2021;2022;2023;2024;2025</Configurations>
 	</PropertyGroup>
