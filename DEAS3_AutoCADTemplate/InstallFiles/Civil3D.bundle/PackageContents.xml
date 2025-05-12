@@ -11,9 +11,60 @@
    ProductCode="{}"
    UpgradeCode="{}">
 	<CompanyDetails Name="Arcadis N.V." Url="http://www.arcadis.com/" Email="" Phone="" />
-	<RuntimeRequirements OS="Win64" Platform="Civil3D" />
+	<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R23.1" SeriesMax="R25.0" />
 	<Components>
-		<RuntimeRequirements OS="Win64" Platform="Civil3D" />
-		<ComponentEntry AppName="$safeprojectname$" Version="" ModuleName="../$safeprojectname$/$safeprojectname$.dll" AppDescription="" LoadOnAutoCADStartup="True" />
+		<!-- AutoCAD 2020 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R23.1" SeriesMax="R23.1" />
+		</ComponentEntry>
+
+		<!-- AutoCAD 2021 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.0" SeriesMax="R24.0" />
+		</ComponentEntry>
+
+		<!-- AutoCAD 2022 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.1" SeriesMax="R24.1" />
+		</ComponentEntry>
+
+		<!-- AutoCAD 2023 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.2" SeriesMax="R24.2" />
+		</ComponentEntry>
+
+		<!-- AutoCAD 2024 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.3" SeriesMax="R24.3" />
+		</ComponentEntry>
+
+		<!-- AutoCAD 2025 -->
+		<ComponentEntry AppName="$safeprojectname$"
+						Version=""
+						ModuleName="../$safeprojectname$/$safeprojectname$.dll"
+						AppDescription=""
+						LoadOnAutoCADStartup="True">
+			<RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R25.0" SeriesMax="R25.0" />
+		</ComponentEntry>
 	</Components>
 </ApplicationPackage>
