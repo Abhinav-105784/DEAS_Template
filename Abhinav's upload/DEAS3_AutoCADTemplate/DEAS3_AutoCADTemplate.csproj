@@ -1,0 +1,113 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<UseWPF>true</UseWPF>
+		<EnableNETAnalyzers>true</EnableNETAnalyzers>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<!-- Different build configuration for each AutoCAD version supported  -->
+		<Configurations>Release;Debug;2021;2022;2023;2024;2025</Configurations>
+	</PropertyGroup>
+	<!-- Define Autocad version, target framework and output path  -->
+	<Choose>
+		<When Condition="'$(Configuration)' == '2021'">
+			<PropertyGroup>
+				<!-- Create this variable for conditional compiling if needed -->
+				<DefineConstants>A2021</DefineConstants>
+				<!-- This variable are used to pick the correct version of the AutocadAPI -->
+				<SpeckleApiVersion>2021.0.2</SpeckleApiVersion>
+				<!-- Set NET version depending of the Autocad version -->
+				<TargetFramework>net48</TargetFramework>
+				<OutputPath>bin\Release\2021\</OutputPath>
+			</PropertyGroup>
+		</When>
+		<When Condition="'$(Configuration)' == '2022'">
+			<PropertyGroup>
+				<DefineConstants>A2022</DefineConstants>
+				<TargetFramework>net48</TargetFramework>
+				<SpeckleApiVersion>2022.0.2</SpeckleApiVersion>
+				<OutputPath>bin\Release\2022\</OutputPath>
+			</PropertyGroup>
+		</When>
+		<When Condition="'$(Configuration)' == '2023'">
+			<PropertyGroup>
+				<DefineConstants>A2023</DefineConstants>
+				<TargetFramework>net48</TargetFramework>
+				<SpeckleApiVersion>2023.0.0</SpeckleApiVersion>
+				<OutputPath>bin\Release\2023\</OutputPath>
+			</PropertyGroup>
+		</When>
+		<When Condition="'$(Configuration)' == '2024'">
+			<PropertyGroup>
+				<DefineConstants>A2024</DefineConstants>
+				<SpeckleApiVersion>2024.0.0</SpeckleApiVersion>
+				<TargetFramework>net48</TargetFramework>
+				<OutputPath>bin\Release\2024\</OutputPath>
+			</PropertyGroup>
+		</When>
+		<When Condition="'$(Configuration)' == '2025'">
+			<PropertyGroup>
+				<DefineConstants>A2025</DefineConstants>
+				<SpeckleApiVersion>2025.0.0</SpeckleApiVersion>
+				<TargetFramework>net8.0-windows</TargetFramework>
+				<OutputPath>bin\Release\2025\</OutputPath>
+			</PropertyGroup>
+		</When>
+		<Otherwise>
+			<PropertyGroup>
+				<DefineConstants>StandAlone</DefineConstants>
+				<AutoCADVersion>A2023</AutoCADVersion>
+				<SpeckleApiVersion>2023.0.0</SpeckleApiVersion>
+				<TargetFramework>net48</TargetFramework>
+				<OutputPath>bin\Debug\2023\</OutputPath>
+			</PropertyGroup>
+		</Otherwise>
+	</Choose>
+
+	<ItemGroup>
+		<None Remove="InstallFiles\Civil3D.bundle\PackageContents.xml" />
+		<None Remove="InstallFiles\PackageContents.xml" />
+		<None Remove="Resources\deasIcon32.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="InstallFiles\AutoCAD.bundle\PackageContents.xml" />
+		<Content Include="InstallFiles\Civil3D.bundle\PackageContents.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Speckle.AutoCAD.API" Version="$(SpeckleApiVersion)" IncludeAssets="build;compile" PrivateAssets="All" />
+		<!-- This reference is only needed if developing a Civil3d plugin  -->
+		<PackageReference Include="Speckle.Civil3D.API" Version="$(SpeckleApiVersion)" IncludeAssets="build;compile" PrivateAssets="All" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resources\deasIcon32.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Properties\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Resources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<!-- Post build action to copy the files into the autocad plugin folders, triggered only for the Debug build configuration -->
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug'">
+		<ItemGroup>
+			<OutFiles Include="$(OutDir)*.*" />
+			<BundleFiles Include="InstallFiles\*.bundle\PackageContents.xml" />
+		</ItemGroup>
+		<Copy SourceFiles="@(OutFiles)" DestinationFolder="$(AppData)\Autodesk\ApplicationPlugins\$(ProjectName)\" SkipUnchangedFiles="true" />
+		<Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(AppData)\Autodesk\ApplicationPlugins\%(RecursiveDir)" SkipUnchangedFiles="true" />
+	</Target>
+	
+</Project>

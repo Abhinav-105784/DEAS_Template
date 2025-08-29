@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="DEAS3_AutoCADTemplate.CommandOne.AlignmentProperties"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DEAS3_AutoCADTemplate.CommandOne"
+             mc:Ignorable="d" d:DesignWidth="800" Height="492">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="84*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="73*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="Ok" Content="Ok" HorizontalAlignment="Left" Margin="57,416,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.123,1.879" Click="Button_Click" Height="52" Width="252"/>
+        <Button x:Name="Close" Content="Close" HorizontalAlignment="Left" Margin="13,421,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.123,1.879" Height="47" Width="248" Click="Close_Click" Grid.Column="2"/>
+        <ComboBox x:Name="LabelSetStyle" Margin="57,333,104,113" RenderTransformOrigin="0.5,0.5" Grid.ColumnSpan="3">
+            <ComboBox.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleY="-1"/>
+                    <SkewTransform/>
+                    <RotateTransform/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </ComboBox.RenderTransform>
+        </ComboBox>
+        <ComboBox x:Name="AlignmentStyle" Margin="57,250,104,207" RenderTransformOrigin="0.5,0.5" Grid.ColumnSpan="3">
+            <ComboBox.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleY="-1"/>
+                    <SkewTransform/>
+                    <RotateTransform/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </ComboBox.RenderTransform>
+        </ComboBox>
+        <ComboBox x:Name="Layer" Margin="57,170,104,285" RenderTransformOrigin="0.5,0.5" Grid.ColumnSpan="3" SelectionChanged="Layer_SelectionChanged">
+            <ComboBox.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleY="-1"/>
+                    <SkewTransform/>
+                    <RotateTransform/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </ComboBox.RenderTransform>
+        </ComboBox>
+        <TextBox x:Name="AlignmentName" TextWrapping="Wrap" Text="Alignment - Created" Margin="57,73,104,384" Grid.ColumnSpan="3" TextChanged="AlignmentName_TextChanged"/>
+        <Label Content="Alignment Name" Margin="57,38,185,424" OpacityMask="Black" FontFamily="Arial Black" FontSize="18" FontWeight="Bold">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+            <Label.BorderBrush>
+                <ImageBrush/>
+            </Label.BorderBrush>
+        </Label>
+        <Label Content="Layer" Margin="57,135,185,327" OpacityMask="Black" FontFamily="Arial Black" FontSize="18" FontWeight="Bold">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+            <Label.BorderBrush>
+                <ImageBrush/>
+            </Label.BorderBrush>
+        </Label>
+        <Label Content="Alignment Style" Margin="57,220,185,242" OpacityMask="Black" FontFamily="Arial Black" FontSize="18" FontWeight="Bold">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+            <Label.BorderBrush>
+                <ImageBrush/>
+            </Label.BorderBrush>
+        </Label>
+        <Label Content="LabelSet Style" Margin="57,303,185,159" OpacityMask="Black" FontFamily="Arial Black" FontSize="18" FontWeight="Bold">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+            <Label.BorderBrush>
+                <ImageBrush/>
+            </Label.BorderBrush>
+        </Label>
+
+    </Grid>
+</UserControl>
