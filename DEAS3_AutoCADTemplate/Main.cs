@@ -66,13 +66,13 @@ namespace DEAS3_AutoCADTemplate
 
             RibbonButton buttonOne = new RibbonButton
             {
-                Text = "Command One",
+                Text = "Create Alignments",
                 ShowText = true,
                 Image = buttonIcon,
                 LargeImage = buttonIcon,
                 Orientation = System.Windows.Controls.Orientation.Vertical,
                 Size = RibbonItemSize.Large,
-                CommandHandler = new CommandOne.CommandOne()
+                CommandHandler = new CommandOne.CreateAlignments()
             };
 
             panel.Source.Items.Add(buttonOne);

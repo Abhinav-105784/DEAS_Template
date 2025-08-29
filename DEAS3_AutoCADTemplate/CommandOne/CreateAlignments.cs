@@ -9,7 +9,7 @@ using Application = Autodesk.AutoCAD.ApplicationServices.Application;
 namespace DEAS3_AutoCADTemplate.CommandOne
 {
     //All the tools must implement the ICommand interface
-    public class CommandOne : ICommand
+    public class CreateAlignments : ICommand
     {
         public event EventHandler CanExecuteChanged;
 
@@ -31,7 +31,7 @@ namespace DEAS3_AutoCADTemplate.CommandOne
         //code using the command line
         //IMPORTANT: Commands invoked using the command line will not be included in the DEAS Metrics,
         //DEAS only tracks commands triggered using the ribbon
-        [CommandMethod("DeasCommandOne")]
+        [CommandMethod("DeasCreateAlignmentsFromPolylines")]
         public void RunCommand()
         {
 
@@ -43,7 +43,22 @@ namespace DEAS3_AutoCADTemplate.CommandOne
             MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template. 2021-2022-2023", "Template Command One");
 #else
             //This code will be executed for any other version
-            MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template. 2024 and higher", "Template Command One");
+           // MessageBox.Show("This is a simple example of how to show a dialog using in the DEAS Civil template. 2024 and higher", "Template Command One");
+            AlignmentProperties alignment = new AlignmentProperties();
+            ListingDropdowns.LayerList1(alignment.Layer);
+            ListingDropdowns.LabelSetId1(alignment.LabelSetStyle);
+            ListingDropdowns.AlignmentStyleId(alignment.AlignmentStyle);
+
+            System.Windows.Window window = new System.Windows.Window
+            {
+                Title = "Create Alignment",
+                Content = alignment,
+                Width = 600,
+                Height = 450,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen
+            };
+
+            Application.ShowModalWindow(window);
 #endif
         }
 
